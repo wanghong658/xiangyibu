@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>想一步 · 初三数学思维训练</title>
+<style>
+/* ===================== 基础 ===================== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --ink:#151A24; --ink2:#3D4657; --ink3:#6C7688; --ink4:#9AA3B2;
+  --line:#E4E7EE; --line2:#EFF1F5;
+  --paper:#FFFFFF; --bg:#F6F7FA;
+  --blue:#2F5BE6; --blue-bg:#EDF1FE;
+  --green:#12855A; --green-bg:#E7F6EF;
+  --red:#D6342B; --red-bg:#FDECEA;
+  --amber:#B47316; --amber-bg:#FDF3E3;
+  --r:14px;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:15px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+body.has-foot{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.2px}
+.num{font-variant-numeric:tabular-nums}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hide{display:none!important}
+
+/* ===================== 顶栏 ===================== */
+.top{
+  position:sticky;top:0;z-index:20;background:#FBFCFF;
+  border-bottom:1px solid var(--line2);
+}
+.top-in{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.top h1{font-size:16px}
+.top .sub{font-size:12px;color:var(--ink4);font-weight:400}
+.back{
+  width:30px;height:30px;margin-left:-6px;display:flex;align-items:center;justify-content:center;
+  border-radius:9px;color:var(--ink2);font-size:20px;line-height:1
+}
+.back:active{background:var(--line2)}
+
+/* ===================== 卡片 ===================== */
+.card{background:var(--paper);border-radius:var(--r);padding:16px;border:1px solid var(--line2);margin:12px 0}
+.card.tight{padding:14px}
+.card h2{font-size:15px;margin-bottom:8px}
+.card p{margin:0;color:var(--ink2)}
+.muted{color:var(--ink3);font-size:13px}
+.hint{color:var(--ink3);font-size:13px;line-height:1.7}
+
+/* ===================== 首页 ===================== */
+.hero{background:var(--paper);border:1px solid var(--line2);border-radius:18px;padding:20px 18px;margin:14px 0}
+.hero .k{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.5px}
+.hero h2{font-size:21px;line-height:1.4;margin:8px 0 10px;letter-spacing:-.5px}
+.hero .why{color:var(--ink2);font-size:14px}
+.btn{
+  display:block;width:100%;text-align:center;background:var(--blue);color:#fff;
+  padding:13px;border-radius:12px;font-weight:700;font-size:15px;margin-top:16px
+}
+.btn:active{opacity:.86}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{display:inline-block;width:auto;padding:9px 16px;font-size:13.5px;margin-top:0}
+
+.stat-row{display:flex;gap:10px;margin:12px 0}
+.stat{flex:1;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:11px 12px}
+.stat b{display:block;font-size:20px;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--ink4)}
+
+/* ===================== 进度点 ===================== */
+.dots{display:flex;gap:5px}
+.dots i{width:16px;height:4px;border-radius:2px;background:var(--line);display:block}
+.dots i.done{background:var(--green)}
+.dots i.cur{background:var(--blue)}
+
+/* ===================== 知识地图 ===================== */
+.unit-title{font-size:12px;font-weight:700;color:var(--ink4);letter-spacing:1px;margin:20px 0 8px}
+.pcard{background:#fff;border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.pcard:active{border-color:#CFD6E4}
+.pcard-h{display:flex;align-items:flex-start;gap:10px}
+.pcard-h h3{font-size:15px;line-height:1.45;flex:1}
+.pcard .line{font-size:13px;color:var(--ink3);margin-top:6px}
+.pcard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--line2);color:var(--ink3);font-weight:600}
+
+/* ===================== 关键三问 ===================== */
+.q3{display:grid;gap:10px;margin-top:4px}
+.q3 .row{display:flex;gap:10px}
+.q3 .lb{
+  flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;background:var(--ink3);
+  border-radius:6px;padding:2px 6px;height:20px;line-height:16px;margin-top:2px
+}
+.q3 .lb.b1{background:#2F5BE6}.q3 .lb.b2{background:#12855A}.q3 .lb.b3{background:#B47316}
+.q3 .tx{font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+/* ===================== 训练 ===================== */
+.stage-bar{display:flex;gap:6px;margin:14px 0 0}
+.stage-bar div{
+  flex:1;text-align:center;font-size:11px;color:var(--ink4);padding:7px 0;
+  border-radius:8px;background:#fff;border:1px solid var(--line2);font-weight:600
+}
+.stage-bar div.on{background:var(--blue-bg);color:var(--blue);border-color:#CBD8FB}
+.stage-bar div.ok{background:var(--green-bg);color:var(--green);border-color:#C6E8D8}
+
+.qbox{background:#fff;border-radius:var(--r);border:1px solid var(--line2);padding:18px 16px;margin:12px 0}
+.qbox .idx{font-size:11.5px;color:var(--ink4);font-weight:600;letter-spacing:.5px}
+.qbox .q{font-size:16.5px;line-height:1.7;margin:8px 0 16px;font-weight:600;letter-spacing:-.2px}
+.qbox .q .eq{font-family:"Times New Roman",Georgia,serif;font-size:17.5px;font-style:italic}
+
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  border:1px solid var(--line);border-radius:11px;padding:12px 13px;margin-bottom:9px;
+  background:#fff;font-size:14.5px;line-height:1.6;
+}
+.opt:active{background:#FAFBFD}
+.opt .k{
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);
+  font-size:11.5px;display:flex;align-items:center;justify-content:center;color:var(--ink4);
+  margin-top:2px;font-weight:700
+}
+.opt.right{border-color:#9BD7BA;background:var(--green-bg)}
+.opt.right .k{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:#F0B7B2;background:var(--red-bg)}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:#fff}
+.opt.dim{opacity:.62}
+
+/* 步骤池 */
+.steps{display:grid;gap:9px}
+.step{
+  display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;
+  padding:11px 13px;background:#fff;font-size:14px;line-height:1.65;text-align:left;width:100%
+}
+.step .k{
+  flex:0 0 auto;min-width:22px;height:22px;border-radius:7px;background:var(--line2);color:var(--ink3);
+  font-size:11.5px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px
+}
+.step.picked{border-color:#CBD8FB;background:var(--blue-bg)}
+.step.picked .k{background:var(--blue);color:#fff}
+.step.bad{border-color:#F0B7B2;background:var(--red-bg)}
+.step.bad .k{background:var(--red);color:#fff}
+.step.done{opacity:.5}
+
+/* 给定解法展示 */
+.solution{background:#FAFBFD;border:1px solid var(--line2);border-radius:12px;padding:14px;margin-bottom:14px}
+.solution .li{display:flex;gap:9px;font-size:14px;line-height:1.7;margin-bottom:6px}
+.solution .li:last-child{margin-bottom:0}
+.solution .n{flex:0 0 auto;color:var(--ink4);font-size:12px;font-weight:700;padding-top:2px}
+
+/* 反馈 */
+.fb{border-radius:12px;padding:13px 14px;margin-top:14px;font-size:14px;line-height:1.75}
+.fb.good{background:var(--green-bg);border:1px solid #C6E8D8}
+.fb.bad{background:var(--red-bg);border:1px solid #F0B7B2}
+.fb .t{font-weight:700;margin-bottom:4px}
+.fb p{margin:6px 0 0;color:var(--ink2)}
+.fb .why{font-size:13.5px;color:var(--ink2);margin-top:8px}
+.fb .why b{color:var(--ink)}
+
+/* 错因标签 */
+.causes{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cause{
+  border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;background:#fff;color:var(--ink2)
+}
+.cause.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 底部操作 */
+.actions{position:fixed;left:0;right:0;bottom:0;background:#fff;
+  border-top:1px solid var(--line2);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.actions .in{max-width:680px;margin:0 auto}
+.footHint{text-align:center;color:var(--ink4);font-size:13px;padding:9px 0}
+
+/* 底部导航 */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line2);display:flex;padding-bottom:env(safe-area-inset-bottom)
+}
+.nav button{flex:1;padding:9px 0 7px;font-size:10.5px;color:var(--ink4);font-weight:600;display:grid;gap:2px;justify-items:center}
+.nav button .ic{font-size:17px;line-height:1}
+.nav button.on{color:var(--blue)}
+
+/* 雷达表 */
+.radar{display:grid;gap:11px}
+.rline{}
+.rline .rhead{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.rline .rhead b{font-weight:700}
+.rline .rhead span{color:var(--ink4);font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:4px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.bar i.low{background:#D6342B}.bar i.mid{background:#E0A32B}.bar i.hi{background:#12855A}
+
+/* 表格 */
+.rows .r{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.rows .r:last-child{border-bottom:0}
+.rows .r .l{color:var(--ink2);flex:1}
+.rows .r .ri{color:var(--ink4);font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+.empty{text-align:center;color:var(--ink4);font-size:13.5px;padding:34px 0}
+.divider{height:1px;background:var(--line2);margin:14px 0}
+.tagline{font-size:11.5px;color:var(--ink4);text-align:center;margin:22px 0 8px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <button class="back hide" id="backBtn">‹</button>
+    <div style="flex:1">
+      <h1 id="topTitle">想一步</h1>
+      <div class="sub" id="topSub">初三数学 · 思维动作训练</div>
+    </div>
+    <button class="back" id="homeBtn" style="font-size:17px">⌂</button>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<div class="nav" id="nav">
+  <button data-go="home" class="on"><span class="ic">◎</span>今天</button>
+  <button data-go="map"><span class="ic">▤</span>知识地图</button>
+  <button data-go="profile"><span class="ic">◔</span>思维画像</button>
+  <button data-go="wrong"><span class="ic">✎</span>错因本</button>
+</div>
+
+<script>
+/* ============================================================================
+ * 想一步 · 初三数学思维动作训练器
+ * 设计原则：
+ *   1. 不教知识，练思维动作（看懂 / 判断 / 写步骤 / 查漏洞）
+ *   2. 每个知识点先回答三个问题：它解决什么 / 什么信号想到它 / 最容易和什么混
+ *   3. 答错必须贴错因标签，错因画像决定后面推什么
+ * ========================================================================== */
+
+/* ---------------------------- 训练阶段定义 ---------------------------- */
+var STAGES = [
+  { key:'rep',    name:'看懂',   dim:'表征转换', intro:'先看清题在说什么，再动手算' },
+  { key:'decide', name:'判断',   dim:'条件识别', intro:'只问第一步——这一步决定后面所有动作' },
+  { key:'order',  name:'写步骤', dim:'步骤生成', intro:'会做不等于写得出来：按顺序点出每一步' },
+  { key:'flaw',   name:'查漏洞', dim:'检查判断', intro:'别人的解法摆在眼前，你能看出错在第几步' }
+];
+
+/* ---------------------------- 错因标签 ---------------------------- */
+var CAUSES = [
+  { k:'read',  t:'没读懂题' },
+  { k:'concept', t:'概念记混' },
+  { k:'rep',   t:'想不出图/式' },
+  { k:'strategy', t:'方法选错' },
+  { k:'calc',  t:'算错' },
+  { k:'check', t:'没检查' }
+];
+
+/* ============================================================================
+ * 内容：初三数学 9 个知识点
+ * 每个知识点：oneLine（它解决什么）/ trigger（什么信号想到它）/ confuse（最容易混）
+ * ========================================================================== */
+var POINTS = [
+
+/* ---------- 1 ---------- */
+{
+  id:'quad-method', unit:'一元二次方程', title:'先别急着套公式：怎么选解法', age:'初三上',
+  oneLine:'同一个方程有四种解法，选错要多写十行，还容易算错',
+  trigger:'系数小、常数项能一眼拆成两个数相乘 → 先试因式分解；一次项系数是偶数、常数项好配 → 配方；都不顺 → 公式',
+  confuse:'把「公式万能」当成「见方程就套公式」',
+  items:{
+    rep:[{ q:'方程 <span class="eq">x² − 5x + 6 = 0</span>，下面哪种「看」法最省事？',
+      opts:[
+        { t:'看成 (x−2)(x−3)=0：两个因子相乘为 0，必有一个为 0', why:'对。常数项 6 拆成 −2 与 −3，和正好是 −5，一眼可分解，两步出答案。' },
+        { t:'看成 x² = 5x − 6，两边同时开平方', why:'不行。x² 和 5x 混在一起，开平方得不到一次方程。' },
+        { t:'看成抛物线 y = x²−5x+6 与 y=0 的交点', why:'不算错，但这是「图像视角」，适合判断根的个数，用来求解反而更绕。' },
+        { t:'直接代求根公式', why:'能算出答案，但 a=1、b=−5、c=6 明明能分解，套公式是舍近求远。' }
+      ], a:0 }],
+    decide:[{ q:'解方程 <span class="eq">3x² + 6x − 2 = 0</span>，第一步做什么最合理？',
+      opts:[
+        { t:'先看能不能因式分解：试十字相乘，凑不出整数 → 再转公式', why:'对。判断解法只要 5 秒，代价最小。' },
+        { t:'直接代求根公式', why:'结果对，但跳过了「先判断」这一步，长期会形成见方程就套公式的惯性。' },
+        { t:'两边除以 3 化成 x²+2x−2/3=0 再配方', why:'可以，但分数系数配方更容易出错，不是首选。' },
+        { t:'先算判别式', why:'判别式只告诉你有没有根，不解决「怎么解」。' }
+      ], a:0 }],
+    order:[{ q:'解方程 <span class="eq">x² − 4x − 5 = 0</span>，按正确顺序点出每一步（有的步骤是陷阱，不要点）。',
+      steps:[
+        { t:'观察常数项 −5：拆成 −5 与 1，乘积 −5、和 −4', ok:true },
+        { t:'写成 (x−5)(x+1)=0', ok:true },
+        { t:'两个因子乘积为 0，得 x−5=0 或 x+1=0', ok:true },
+        { t:'得 x₁=5，x₂=−1', ok:true },
+        { t:'代回原方程验算', ok:true },
+        { t:'两边同除以 x，把二次降成一次', ok:false },
+        { t:'开平方得 x−2=±3', ok:false }
+      ] }],
+    flaw:[{ q:'这位同学的解法，错在第几步？',
+      steps:['x² = 4x','两边同除以 x，得 x = 4','所以原方程的解是 x = 4'],
+      opts:[
+        { t:'第 2 步：同除以 x 时，x 可能等于 0，会丢根', why:'对。除以含未知数的式子前必须先讨论它是否为 0。正确做法：x²−4x=0 → x(x−4)=0 → x=0 或 x=4。' },
+        { t:'第 1 步：x² 不可能等于 4x', why:'移项本身没错，x²=4x 是原方程。' },
+        { t:'第 3 步：解应该写成集合形式', why:'写法问题，不是错误根源。' },
+        { t:'没错，答案是对的', why:'漏了一个根。丢根比算错更危险，因为它看起来完全正确。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 2 ---------- */
+{
+  id:'delta', unit:'一元二次方程', title:'判别式：不解方程也能判断根', age:'初三上',
+  oneLine:'题目问「有几个根 / 有没有实根 / 求参数范围」，先算 Δ 就对了',
+  trigger:'看到「两个不相等实根」「有两个实根」「无实根」「两根同号」「求 k 的范围」→ 立刻写 b²−4ac',
+  confuse:'把 Δ>0 直接当成「不等式>0 恒成立」，或把「有两个实根」当成「不相等」',
+  items:{
+    rep:[{ q:'方程 <span class="eq">x² − 2x + 3 = 0</span>，不解方程、不画图，你最先算哪个量？',
+      opts:[
+        { t:'Δ = b²−4ac = 4 − 12 = −8', why:'对。Δ<0 立刻说明无实根。「根的情况」类问题永远先看 Δ。' },
+        { t:'两根之和 −b/a = 2', why:'韦达定理对无实根方程没有意义。' },
+        { t:'顶点坐标', why:'图像上确实无交点，但算 Δ 更直接。' },
+        { t:'试着因式分解', why:'常数项 3 与 −2 凑不出整数，白费时间。' }
+      ], a:0 }],
+    decide:[{ q:'关于 x 的方程 <span class="eq">x² + 2x + k = 0</span> 有两个不相等的实根，k 的范围是？第一步写什么？',
+      opts:[
+        { t:'Δ = 4 − 4k > 0 → k < 1', why:'对。两个不相等实根 ⇔ Δ>0，注意不含等号。' },
+        { t:'Δ = 4 − 4k ≥ 0 → k ≤ 1', why:'这是「有两个实根（可相等）」的条件，多一个等号就把重根算进去了。' },
+        { t:'由两根之和 −2<0 推 k<0', why:'两根之和与 k 无关（恒为 −2），混淆了韦达定理各部分的用途。' },
+        { t:'由两根之积 k>0 得 k>0', why:'积=k 只说明两根同号，题目没要求同号。' }
+      ], a:0 }],
+    order:[{ q:'求「k 为何值时，方程 <span class="eq">x² − 2x + k = 0</span> 有两个相等实根」，按顺序点出步骤。',
+      steps:[
+        { t:'写出 a=1、b=−2、c=k', ok:true },
+        { t:'计算 Δ = b²−4ac = 4 − 4k', ok:true },
+        { t:'令 Δ=0（两个相等实根 ⇔ Δ=0）', ok:true },
+        { t:'解得 k = 1', ok:true },
+        { t:'检验：k=1 时方程为 (x−1)²=0，确实是重根', ok:true },
+        { t:'令 Δ>0，得 k<1', ok:false },
+        { t:'由两根之积 k=0，得 k=0', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理错在哪？',
+      steps:['方程 x²+3x+2=0 的 Δ = 9−8 = 1 > 0，所以有两个实根','因为 Δ=1，所以两根之差为 1'],
+      opts:[
+        { t:'第 2 步：Δ 的数值不是两根之差', why:'对。Δ=1 只说明有两个不相等实根。两根之差要用 |x₁−x₂|=√Δ/|a|，这里 a=1 恰好也得 1——结论碰巧对，理由错了，换个方程立刻露馅。' },
+        { t:'第 1 步：Δ 算错，应为 5', why:'9−8=1，正确。' },
+        { t:'第 2 步：Δ 应该等于两根之差的一半', why:'没有这个关系。' },
+        { t:'没错', why:'结论碰巧对，但理由是错的。这种「蒙对」最需要警惕。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 3 ---------- */
+{
+  id:'parabola', unit:'二次函数', title:'a、b、c 各管一件事', age:'初三上',
+  oneLine:'看错一个字母，整道题的图和最值全错',
+  trigger:'遇到开口方向、对称轴、顶点、最值、增减性 → 先定 a 的符号，再算对称轴 x = −b/2a',
+  confuse:'对称轴公式里丢掉负号，或用 b 的符号直接判断对称轴在左还是在右',
+  items:{
+    rep:[{ q:'<span class="eq">y = −2x² + 4x − 1</span>，不看图，你最先能确定什么？',
+      opts:[
+        { t:'a=−2<0 → 开口向下；对称轴 x = −b/2a = 1', why:'对。a 定开口，−b/2a 定对称轴，这是「看图」的第一手信息。' },
+        { t:'c=−1 → 与 y 轴交于 (0,−1)，所以开口向下', why:'c 只定与 y 轴的交点，与开口无关。' },
+        { t:'a=−2<0 → 有最小值', why:'开口向下才有最大值，不是最小值。' },
+        { t:'代入 x=0 求最值', why:'x=0 给的是 y 轴截距，不是最值点。' }
+      ], a:0 }],
+    decide:[{ q:'抛物线 <span class="eq">y = ax²+bx+c</span> 开口向上，对称轴 x=2，过点 (0,1)。要比较 f(1) 与 f(3) 的大小，第一步做什么？',
+      opts:[
+        { t:'用「离对称轴越远，函数值越大」：算 |1−2| 与 |3−2|', why:'对。开口向上时，自变量离对称轴的距离决定函数值大小。|1−2|=|3−2|=1，所以 f(1)=f(3)，根本不用求系数。' },
+        { t:'把 x=1、x=3 分别代入求值', why:'需要 a、b、c，题目没给全，绕远。' },
+        { t:'先求 a、b、c 三个系数', why:'条件不足以定出三个系数（只过了两个点加对称轴）。' },
+        { t:'先画图', why:'画图能帮忙，但考试上最快的是距离法。' }
+      ], a:0 }],
+    order:[{ q:'求 <span class="eq">y = x² − 4x + 3</span> 的顶点与最值，按顺序点出步骤。',
+      steps:[
+        { t:'配方：y = (x²−4x+4) − 4 + 3 = (x−2)² − 1', ok:true },
+        { t:'读出顶点 (2, −1)', ok:true },
+        { t:'因为 a=1>0，开口向上，所以 x=2 时取最小值 −1', ok:true },
+        { t:'结论：顶点 (2,−1)，最小值 −1，无最大值', ok:true },
+        { t:'由 x = −b/2a = −4/2 = −2 得对称轴 x=−2', ok:false },
+        { t:'因为 a=1>0，所以在 x=2 处取最大值 −1', ok:false }
+      ] }],
+    flaw:[{ q:'下面这段三步推理，有没有错？',
+      steps:['y = 2x² − 8x + 5，对称轴 x = −b/2a = −(−8)/(2×2) = 2','因为 a=2>0，开口向上，所以在 x=2 处取最小值','最小值 = 2×2² − 8×2 + 5 = 8 − 16 + 5 = −3'],
+      opts:[
+        { t:'没有错', why:'对。三步全对。这题是「看起来像有错、其实没错」的对照题——会检查的人，也要敢确认自己没错。' },
+        { t:'第 1 步：对称轴应为 x=−2', why:'−(−8)/(2×2)=8/4=2，正确。' },
+        { t:'第 2 步：a>0 应该取最大值', why:'a>0 开口向上，取最小值，正确。' },
+        { t:'第 3 步：最小值算错，应为 3', why:'8−16+5=−3，正确。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 4 ---------- */
+{
+  id:'parabola-eq', unit:'二次函数', title:'方程的根，就是图像与 x 轴的交点', age:'初三上',
+  oneLine:'ax²+bx+c>0 这类不等式，本质是问抛物线在 x 轴上方的那一段在哪',
+  trigger:'看到 ax²+bx+c = 0 / >0 / <0，先想成「抛物线在 x 轴的上方还是下方」，再找零点',
+  confuse:'「开口向上 + 大于 0」和「开口向上 + 小于 0」的解集搞反（取两边 vs 取中间）',
+  items:{
+    rep:[{ q:'抛物线 <span class="eq">y = x² − 2x − 3</span> 与 x 轴有几个交点？最快怎么判断？',
+      opts:[
+        { t:'令 y=0 得 x²−2x−3=0，Δ=4+12=16>0 → 两个交点', why:'对。交点个数 ⇔ 对应方程实根个数 ⇔ Δ 的符号。' },
+        { t:'看 c=−3<0，所以有两个交点', why:'c 只说明图像与 y 轴交在负半轴，与 x 轴交点个数无直接关系。' },
+        { t:'求顶点纵坐标，看正负', why:'也能判断（顶点在 x 轴下方 + 开口向上 → 两交点），但要多算一步。' },
+        { t:'代 x=0、x=1 试算', why:'试算不能证明个数。' }
+      ], a:0 }],
+    decide:[{ q:'解不等式 <span class="eq">x² − 2x − 3 > 0</span>，第一步做什么？',
+      opts:[
+        { t:'先解 x²−2x−3=0 得 x=−1 或 3，再用「开口向上、大于取两边」', why:'对。先找边界（零点），再用开口方向定取中间还是两边。' },
+        { t:'两边加 3 得 x²−2x>3，再两边除以 x', why:'除以 x 要讨论 x 的正负，会把问题弄复杂。' },
+        { t:'直接开平方', why:'左边不是完全平方，不能直接开。' },
+        { t:'用求根公式算完直接写 x>−1', why:'只拿到一个边界，还漏了「大于取两边」。' }
+      ], a:0 }],
+    order:[{ q:'解不等式 <span class="eq">−x² + 4x − 3 > 0</span>，按顺序点出步骤。',
+      steps:[
+        { t:'两边乘 −1 并变号：x² − 4x + 3 < 0', ok:true },
+        { t:'解 x²−4x+3=0，得 x=1 或 x=3', ok:true },
+        { t:'开口向上、「小于 0」取两根之间 → 1 < x < 3', ok:true },
+        { t:'结论：1 < x < 3', ok:true },
+        { t:'由 −x²+4x−3>0 直接得 x<1 或 x>3（不变号）', ok:false },
+        { t:'因为 a=−1<0，所以解集是 x>3', ok:false }
+      ] }],
+    flaw:[{ q:'这段解法错在哪？',
+      steps:['解 x²−6x+8<0：先解 x²−6x+8=0，得 x=2 或 x=4','因为 a=1>0，开口向上','所以不等式的解集是 x<2 或 x>4'],
+      opts:[
+        { t:'第 3 步：小于 0 应取两根之间，即 2<x<4', why:'对。「开口向上 + 小于 0」对应两根之间；「大于 0」才是两根之外。这位同学整体取反了。' },
+        { t:'第 1 步：方程解错，应为 x=−2 或 −4', why:'(x−2)(x−4)=0，解是对的。' },
+        { t:'第 2 步：a>0 应开口向下', why:'a=1>0，开口向上，正确。' },
+        { t:'没错', why:'解集取反了，是这类题最典型的错法。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 5 ---------- */
+{
+  id:'chord', unit:'圆', title:'垂径定理：半径、半弦、弦心距', age:'初三上',
+  oneLine:'圆里给这三个量中的两个，第三个一定算得出来',
+  trigger:'出现弦、弦的中点、垂直于弦的直径、「拱桥/水管/圆形截面」模型 → 作垂线段，连半径',
+  confuse:'用整条弦去套勾股定理（必须用半弦）；把「过圆心的弦」当成「垂直于弦的直径」',
+  items:{
+    rep:[{ q:'⊙O 半径 5，弦 AB=8，求圆心到 AB 的距离。你脑子里第一个图形是什么？',
+      opts:[
+        { t:'作 OC⊥AB 于 C，连 OA，得到直角△OCA，其中 AC=4', why:'对。垂径定理的核心就是「半径、半弦、弦心距」构成直角三角形：5²=4²+OC² → OC=3。' },
+        { t:'连 OA、OB，得到等腰△OAB，直接求高', why:'思路对，但等腰三角形求高还是要回到「垂足平分底边」，等于多绕一步。' },
+        { t:'作直径 AB', why:'AB 不过圆心——过圆心的弦是直径，长 10，不是 8。' },
+        { t:'在 △OAB 里直接用勾股定理', why:'△OAB 不是直角三角形，不能直接用勾股。' }
+      ], a:0 }],
+    decide:[{ q:'「⊙O 中 AB 是弦，OC⊥AB 于 C，OC=3，AB=8」，要求半径，第一步做什么？',
+      opts:[
+        { t:'由垂径定理得 AC=BC=4，再在直角△OCA 中用勾股求 OA', why:'对。垂径定理先给出「平分弦」，才有直角三角形可用。' },
+        { t:'直接用 OA² = OC² + AB²', why:'用了整条弦，应该先用半弦 4。' },
+        { t:'先求圆的面积', why:'面积与求半径无关，是多余动作。' },
+        { t:'连 OB 后用余弦定理', why:'初中不要求，而且没有角度条件。' }
+      ], a:0 }],
+    order:[{ q:'拱桥问题：桥拱是圆弧，跨度 AB=8m，拱高（最高点到 AB 的距离）2m，求半径。按顺序点出步骤。',
+      steps:[
+        { t:'圆心 O 在拱高的直线上，作 OC⊥AB，则 C 是 AB 中点，AC=4', ok:true },
+        { t:'设半径 r，圆心在拱下方，则 OC = r − 2', ok:true },
+        { t:'在直角△OCA 中：r² = 4² + (r−2)²', ok:true },
+        { t:'展开：r² = 16 + r² − 4r + 4 → 4r = 20 → r = 5', ok:true },
+        { t:'结论：半径 5m', ok:true },
+        { t:'在直角△OCA 中用 r² = 4² + (r+2)²', ok:false },
+        { t:'由拱高 2m 直接得半径 2m', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理有没有错？',
+      steps:['⊙O 半径 5，弦 AB=6，则圆心到 AB 的距离为 4','因为在直角三角形中，5² = 3² + 4²'],
+      opts:[
+        { t:'没有错', why:'对。半弦 3、半径 5、弦心距 4，勾股成立，答案正确。' },
+        { t:'第 2 步：应该是 5² = 6² + d²', why:'用整弦 6 会算出负数，说明必须用半弦。' },
+        { t:'第 1 步：弦长应为 8 才对', why:'题目给 6 没问题。' },
+        { t:'第 2 步：应该用 6 而不是 3', why:'必须用半弦 3；用 6 就错了——这位同学用的正是 3。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 6 ---------- */
+{
+  id:'inscribed', unit:'圆', title:'圆周角：同弧相等，是圆心角的一半', age:'初三上',
+  oneLine:'圆里几乎所有角度题，都在用这一条',
+  trigger:'出现「同一条弧」「直径所对」「圆内接四边形」「同弦同侧」→ 找圆周角与圆心角的 2 倍关系',
+  confuse:'把圆周角当圆心角用（差 2 倍）；把「同弦所对」当成一定相等（要同侧）',
+  items:{
+    rep:[{ q:'AB 是 ⊙O 的直径，C 在圆上（不与 A、B 重合），∠ACB 是多少？为什么？',
+      opts:[
+        { t:'90°，因为直径所对的圆周角是直角', why:'对。直径对直角，是圆周角定理最常用的特例。' },
+        { t:'180°，因为 AB 是直径', why:'180° 是 AB 所对的圆心角（平角），圆周角要减半。' },
+        { t:'60°', why:'没有任何依据。' },
+        { t:'要看 C 在圆上的位置才能定', why:'不管 C 在哪（除 A、B），∠ACB 都是 90°——这正是这个定理漂亮的地方。' }
+      ], a:0 }],
+    decide:[{ q:'已知 ∠AOB=100°（圆心角），C 在优弧 AB 上，求 ∠ACB。第一步做什么？',
+      opts:[
+        { t:'直接用「同弧所对圆周角 = 圆心角的一半」，得 50°', why:'对。这是定理的直接应用，一步到位。' },
+        { t:'先求弧 AB 的度数，再除以 2', why:'思路等价但多一步——弧的度数本来就等于圆心角。' },
+        { t:'连 OC 构造等腰三角形，逐个角求', why:'能做出来但很繁琐，不符合最快路径。' },
+        { t:'用三角形内角和', why:'没有其他角度信息，用不上。' }
+      ], a:0 }],
+    order:[{ q:'圆内接四边形 ABCD，已知 ∠A=70°，求 ∠C。按顺序点出步骤。',
+      steps:[
+        { t:'识别 ABCD 是圆内接四边形，∠A 与 ∠C 是对角', ok:true },
+        { t:'用「圆内接四边形对角互补」：∠A + ∠C = 180°', ok:true },
+        { t:'得 ∠C = 110°', ok:true },
+        { t:'检验：110° 与 70° 之和为 180°，合理', ok:true },
+        { t:'由「同弧所对圆周角相等」得 ∠C = 70°', ok:false },
+        { t:'由「圆心角是圆周角 2 倍」得 ∠C = 140°', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理错在第几步？',
+      steps:['同圆中，∠BAC 与 ∠BDC 都对弧 BC，所以 ∠BAC = ∠BDC','又 ∠BAC = 40°，所以 ∠BDC = 40°','因此 ∠BOC = 40°'],
+      opts:[
+        { t:'第 3 步：∠BOC 是圆心角，应为 80°', why:'对。圆周角 40° 对应的圆心角是 80°——这就是「差 2 倍」的经典错。' },
+        { t:'第 1 步：同弦所对的圆周角不一定相等', why:'同弧（同侧）所对的圆周角相等，第 1 步没问题。' },
+        { t:'第 2 步：40° 的两个角不应相等', why:'相等是对的。' },
+        { t:'没错', why:'末尾把圆周角当成了圆心角。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 7 ---------- */
+{
+  id:'similar', unit:'相似', title:'相似不是「看起来像」，是两组角或对应边成比例', age:'初三下',
+  oneLine:'面积比不是相似比，是相似比的平方——这一条每年都有人栽',
+  trigger:'出现平行线截三角形、「A 字型」「X 字型」、直角三角形斜边上的高 → 找两组相等的角',
+  confuse:'面积比写成相似比；对应边找错（没按对应顶点顺序写）',
+  items:{
+    rep:[{ q:'DE∥BC（D 在 AB 上、E 在 AC 上），要证 △ADE ∽ △ABC，最直接的依据是什么？',
+      opts:[
+        { t:'DE∥BC → ∠ADE=∠ABC、∠AED=∠ACB → 两组角相等（AA）', why:'对。平行线给出同位角相等，两组角判定最省力。' },
+        { t:'三边成比例', why:'要先知道三条边长，题目没给。' },
+        { t:'两边成比例且夹角相等', why:'也要先有比例式，没给。' },
+        { t:'因为它们在同一个三角形里', why:'明显不成立。' }
+      ], a:0 }],
+    decide:[{ q:'两个相似三角形的相似比是 2:3，面积比是多少？第一步先确认什么？',
+      opts:[
+        { t:'先确认「面积比 = 相似比的平方」，得 4:9', why:'对。面积是二维量，比要平方，这是最容易被记成「相等」的一条。' },
+        { t:'直接把面积比写成 2:3', why:'这是最常见的错误。' },
+        { t:'用周长比 2:3 反推面积比', why:'周长比确实等于相似比，但推不出面积比。' },
+        { t:'需要知道具体边长才能算', why:'不需要，比例关系与具体数值无关。' }
+      ], a:0 }],
+    order:[{ q:'已知 △ABC ∽ △DEF，相似比 3:2，△ABC 面积 18，求 △DEF 面积。按顺序点出步骤。',
+      steps:[
+        { t:'面积比 = 相似比的平方 = 9:4', ok:true },
+        { t:'设 △DEF 面积为 S，则 18 : S = 9 : 4', ok:true },
+        { t:'9S = 72 → S = 8', ok:true },
+        { t:'检验：相似比 3:2 说明 △ABC 更大，8 < 18 合理', ok:true },
+        { t:'面积比直接取 3:2，得 S = 12', ok:false },
+        { t:'相似比 3:2 说明 △DEF 更大，S = 27', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理错在第几步？',
+      steps:['△ABC ∽ △ADE，相似比 1:2','所以周长比 1:2，面积比也是 1:2','△ADE 的面积 = 2 × △ABC 的面积'],
+      opts:[
+        { t:'第 2 步：面积比应是 1:4', why:'对。面积比 = 相似比的平方 = 1:4，所以 △ADE 面积是 △ABC 的 4 倍，第 3 步也跟着错。' },
+        { t:'第 1 步：相似比应写成 2:1', why:'方向按题目定义，1:2 可以成立。' },
+        { t:'第 3 步：两者面积应该相等', why:'边长不同，面积不可能相等。' },
+        { t:'没错', why:'把面积比当成了相似比。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 8 ---------- */
+{
+  id:'trig', unit:'锐角三角函数', title:'sin、cos、tan 是「边的比」，不是「边」', age:'初三下',
+  oneLine:'记不住定义没关系，画个直角三角形标出对边、邻边、斜边就够了',
+  trigger:'直角三角形里给角求边、给边求角；坡度、仰角、俯角、方位角 → 先确定「谁是斜边」',
+  confuse:'sin 与 cos 记反（对边/斜边 与 邻边/斜边）；坡度用 sin 算',
+  items:{
+    rep:[{ q:'直角△ABC 中 ∠C=90°，∠A=30°，AB=10。求 BC，你先写哪个关系式？',
+      opts:[
+        { t:'sin30° = BC/AB → BC = 10 × 0.5 = 5', why:'对。BC 是 ∠A 的对边，AB 是斜边，对边/斜边正是 sinA。' },
+        { t:'cos30° = BC/AB', why:'cos 用的是邻边 AC，不是 BC。' },
+        { t:'tan30° = BC/AC', why:'tan 用的是两条直角边，而且要先知道 AC。' },
+        { t:'用勾股定理 AB² = BC² + AC²', why:'只有一个已知边，解不出两个未知数。' }
+      ], a:0 }],
+    decide:[{ q:'山坡坡度 i = 1:2（垂直升高 : 水平前进），求坡角 α。第一步做什么？',
+      opts:[
+        { t:'由 tanα = 1/2，用反三角函数或查表求角', why:'对。坡度就是「垂直/水平」，正是 tan 的定义。' },
+        { t:'由 sinα = 1/2，得 α=30°', why:'sin 对应「垂直/斜边」，不是坡度。' },
+        { t:'由 cosα = 1/2，得 α=60°', why:'cos 对应「水平/斜边」。' },
+        { t:'先用勾股定理求斜边', why:'求边可以，求角不行。' }
+      ], a:0 }],
+    order:[{ q:'直角△ABC 中 ∠C=90°，∠B=45°，AC=6，求 BC。按顺序点出步骤。',
+      steps:[
+        { t:'确认 ∠B 的对边是 AC、邻边是 BC', ok:true },
+        { t:'用 tanB = AC/BC，即 tan45° = 6/BC', ok:true },
+        { t:'因为 tan45° = 1，所以 6/BC = 1', ok:true },
+        { t:'得 BC = 6', ok:true },
+        { t:'检验：45° 的直角三角形两直角边相等，BC=AC=6，合理', ok:true },
+        { t:'用 sin45° = 6/BC，得 BC = 6√2', ok:false },
+        { t:'用 cos45° = BC/6，得 BC = 3√2', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理有没有错？',
+      steps:['直角△ABC 中 ∠C=90°，sinA = 3/5，则 cosA = 4/5','所以 tanA = 3/4'],
+      opts:[
+        { t:'没有错', why:'对。由 sin²+cos²=1 得 cosA=4/5，tanA = sinA/cosA = 3/4。两步都对。' },
+        { t:'第 1 步：cosA 应为 3/5', why:'若 cosA=3/5，则 sin²+cos²=18/25≠1，不成立。' },
+        { t:'第 2 步：tanA 应为 4/3', why:'tanA=对边/邻边=3/4。4/3 是对 ∠B 而言。' },
+        { t:'第 2 步：tanA = sinA × cosA = 12/25', why:'tan 是商，不是乘积。' }
+      ], a:0 }]
+  }
+},
+
+/* ---------- 9 ---------- */
+{
+  id:'profit', unit:'二次函数应用', title:'应用题不是「列式」，是先把中文翻成变量关系', age:'初三下',
+  oneLine:'利润 = 单件利润 × 销量；这一句就能挡住一半的错误',
+  trigger:'出现「每涨 1 元少卖 2 件」「利润最大」「进价、售价、销量」→ 先写「单件利润」和「销量」两个小式子',
+  confuse:'把销量当常量；忘减进价（把营业额当利润）；没注意自变量的取值范围（销量不能为负）',
+  items:{
+    rep:[{ q:'某商品进价 40 元，售价 x 元时每天卖 100−2(x−50) 件。每天的利润怎么表示？',
+      opts:[
+        { t:'(x−40) × [100−2(x−50)]', why:'对。利润 = 单件利润 × 销量，单件利润 = 售价 − 进价。' },
+        { t:'x × [100−2(x−50)]', why:'这是营业额，没减成本。' },
+        { t:'(x−40) + [100−2(x−50)]', why:'把乘法写成了加法。' },
+        { t:'(50−40) × x', why:'售价与销量混在一起了。' }
+      ], a:0 }],
+    decide:[{ q:'承接上题，要求「每天利润最大」，第一步做什么？',
+      opts:[
+        { t:'把利润写成关于 x 的二次函数，再化顶点式或求对称轴', why:'对。利润是二次函数，最值出现在对称轴处，这是标准路径。' },
+        { t:'对 x 求导', why:'初中不用导数；即使会用，也得先写出函数。' },
+        { t:'把 x 从 50 开始一个个试', why:'枚举能看到大概答案，但拿不到精确值，也说不清为什么。' },
+        { t:'令利润 = 0，解方程', why:'得到的是「不赚不赔」的售价，不是最大值点。' }
+      ], a:0 }],
+    order:[{ q:'进价 40 元，售价 x 元，销量 100−2(x−50) 件，求利润最大时的售价与最大利润。按顺序点出步骤。',
+      steps:[
+        { t:'先把销量化简：100−2(x−50) = 150−2x', ok:true },
+        { t:'写利润函数：W = (x−40)(150−2x)', ok:true },
+        { t:'展开：W = −2x² + 230x − 6000', ok:true },
+        { t:'对称轴 x = −b/2a = 230/4 = 57.5', ok:true },
+        { t:'a=−2<0 开口向下，x=57.5 时取最大值；代入得 W = 612.5', ok:true },
+        { t:'令 W=0 解出 x，即为利润最大的售价', ok:false },
+        { t:'因为 a=−2<0，所以取最小值', ok:false }
+      ] }],
+    flaw:[{ q:'这段推理错在第几步？',
+      steps:['售价 x 元，销量 200−10x 件，每件利润就是 x','所以 W = x(200−10x) = −10x² + 200x','对称轴 x = 10，所以售价 10 元时利润最大'],
+      opts:[
+        { t:'第 1 步：单件利润应为 x−40，漏了进价', why:'对。漏减进价，整个函数就错了，后面算得再准也没用。正确应为 W=(x−40)(200−10x)。' },
+        { t:'第 2 步：展开算错', why:'x(200−10x) = −10x²+200x，展开正确。' },
+        { t:'第 3 步：对称轴应为 x=20', why:'由这个错误函数算出的 10 是自洽的，问题在第 1 步。' },
+        { t:'没错', why:'漏了成本，结论不成立。' }
+      ], a:0 }]
+  }
+}
+
+];
+
+/* ============================================================================
+ * 状态与存储
+ * ========================================================================== */
+var KEY = 'xyb_v1';
+var S = { view:'home', pointId:null, stage:0, answered:false, picked:null, orderState:null, causePicked:null };
+
+var DB = load();
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return { pt:{}, cause:{}, log:[], first:{} };
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(DB)); }catch(e){}
+}
+function ensurePt(id){
+  if(!DB.pt[id]) DB.pt[id] = { rep:0, decide:0, order:0, flaw:0, tries:{}, firstBad:{}, wrongs:[] };
+  if(!DB.pt[id].firstBad) DB.pt[id].firstBad = {};
+  return DB.pt[id];
+}
+function ptDone(id){
+  var p = DB.pt[id]; if(!p) return 0;
+  return STAGES.reduce(function(n,s){ return n + (p[s.key] ? 1 : 0); }, 0);
+}
+function allDone(){
+  return POINTS.filter(function(p){ return ptDone(p.id) >= 4; }).length;
+}
+
+/* ============================================================================
+ * 工具
+ * ========================================================================== */
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function whyText(s){ return esc(String(s).replace(/^(对|正确)[。，]\s*/,'')); }
+function shuffle(a){
+  var r = a.slice();
+  for(var i=r.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; }
+  return r;
+}
+function go(view, pointId){
+  S.view = view;
+  if(pointId !== undefined) S.pointId = pointId;
+  S.answered = false; S.picked = null; S.orderState = null; S.causePicked = null;
+  render();
+  window.scrollTo(0,0);
+}
+function startPoint(id, stage){
+  S.view = 'train'; S.pointId = id; S.stage = (stage||0);
+  S.answered = false; S.picked = null; S.orderState = null; S.causePicked = null;
+  render(); window.scrollTo(0,0);
+}
+function getPoint(id){
+  for(var i=0;i<POINTS.length;i++) if(POINTS[i].id===id) return POINTS[i];
+  return null;
+}
+
+/* ============================================================================
+ * 渲染
+ * ========================================================================== */
+function render(){
+  var app = el('app');
+  var t = el('topTitle'), sub = el('topSub'), back = el('backBtn');
+  var nav = el('nav');
+  var oldFoot = el('footBar');
+  if(oldFoot) oldFoot.remove();
+  document.body.classList.toggle('has-foot', S.view === 'train');
+
+  if(S.view === 'home'){
+    t.textContent = '想一步'; sub.textContent = '初三数学 · 思维动作训练';
+    back.classList.add('hide'); nav.classList.remove('hide');
+    app.innerHTML = viewHome();
+  } else if(S.view === 'map'){
+    t.textContent = '知识地图'; sub.textContent = POINTS.length + ' 个知识点 · 每个 4 个训练动作';
+    back.classList.add('hide'); nav.classList.remove('hide');
+    app.innerHTML = viewMap();
+  } else if(S.view === 'profile'){
+    t.textContent = '思维画像'; sub.textContent = '看四件事，不看分数';
+    back.classList.add('hide'); nav.classList.remove('hide');
+    app.innerHTML = viewProfile();
+  } else if(S.view === 'wrong'){
+    t.textContent = '错因本'; sub.textContent = '错题不重做，只归类';
+    back.classList.add('hide'); nav.classList.remove('hide');
+    app.innerHTML = viewWrong();
+  } else if(S.view === 'detail'){
+    var p = getPoint(S.pointId);
+    t.textContent = p.title; sub.textContent = p.unit + ' · ' + p.age;
+    back.classList.remove('hide'); nav.classList.add('hide');
+    app.innerHTML = viewDetail(p);
+  } else if(S.view === 'train'){
+    var pt = getPoint(S.pointId);
+    t.textContent = STAGES[S.stage].name; sub.textContent = pt.title;
+    back.classList.remove('hide'); nav.classList.add('hide');
+    app.innerHTML = viewTrain(pt);
+    bindTrain(pt);
+  }
+
+  el('nav').querySelectorAll('button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.go === S.view);
+  });
+}
+
+/* ---------------------------- 首页 ---------------------------- */
+function viewHome(){
+  var total = POINTS.length * 4, done = 0;
+  POINTS.forEach(function(p){ done += ptDone(p.id); });
+  var next = pickNext();
+  var h = '<div class="wrap">';
+
+  h += '<div class="hero">';
+  h += '<div class="k">今天只做一件事</div>';
+  if(next){
+    h += '<h2>' + esc(next.p.title) + '</h2>';
+    h += '<div class="why">' + esc(next.p.oneLine) + '</div>';
+    h += '<div style="margin-top:14px" class="dots">';
+    for(var i=0;i<4;i++){
+      var s = STAGES[i];
+      h += '<i class="' + (DB.pt[next.p.id] && DB.pt[next.p.id][s.key] ? 'done' : (i===next.stage?'cur':'')) + '"></i>';
+    }
+    h += '</div>';
+    h += '<div class="hint" style="margin-top:10px">第 ' + (next.stage+1) + '/4 关 · ' + STAGES[next.stage].name + '：' + STAGES[next.stage].intro + '</div>';
+    h += '<button class="btn" data-act="start" data-id="' + next.p.id + '" data-stage="' + next.stage + '">开始这 3 分钟</button>';
+  } else {
+    h += '<h2>9 个知识点全部走完了</h2>';
+    h += '<div class="why">接下来最值钱的动作：回看「思维画像」，找出最弱的那一项，再挑一个知识点只练那一关。</div>';
+    h += '<button class="btn" data-go="profile">看思维画像</button>';
+  }
+  h += '</div>';
+
+  h += '<div class="stat-row">';
+  h += '<div class="stat"><b>' + done + '<span style="font-size:12px;color:#9AA3B2">/' + total + '</span></b><span>完成的训练动作</span></div>';
+  h += '<div class="stat"><b>' + DB.log.length + '</b><span>累计答题</span></div>';
+  h += '<div class="stat"><b>' + wrongRate() + '</b><span>首答正确率</span></div>';
+  h += '</div>';
+
+  h += '<div class="card">';
+  h += '<h2>这套东西怎么用</h2>';
+  h += '<p class="hint">每个知识点 4 关：<b>看懂 → 判断 → 写步骤 → 查漏洞</b>。四关都过才算这个点拿下。<br>答错不用重做，但必须给自己贴一个错因标签——错因会累积成画像，决定下一次推什么给你。<br>一天 10 分钟，一次只做一关，比周末刷两小时有用。</p>';
+  h += '</div>';
+
+  h += '<div class="tagline">不刷题 · 只练四件事：看懂、判断、写步骤、查漏洞</div>';
+  h += '</div>';
+  return h;
+}
+
+function pickNext(){
+  var cands = [];
+  POINTS.forEach(function(p){
+    var d = DB.pt[p.id] || {};
+    for(var i=0;i<4;i++){
+      if(!d[STAGES[i].key]){
+        // 优先：已开始但没做完的知识点
+        var started = ptDone(p.id) > 0;
+        cands.push({ p:p, stage:i, w: started ? 0 : 1 });
+        break;
+      }
+    }
+  });
+  if(!cands.length) return null;
+  cands.sort(function(a,b){ return a.w - b.w; });
+  return cands[0];
+}
+
+function wrongRate(){
+  var tot = 0, bad = 0;
+  POINTS.forEach(function(p){
+    var d = DB.pt[p.id]; if(!d) return;
+    STAGES.forEach(function(s){
+      if(d.tries && d.tries[s.key]){ tot += 1; if(d.tries[s.key] > 1) bad += 1; }
+    });
+  });
+  if(!tot) return '—';
+  return Math.round((tot-bad)/tot*100) + '%';
+}
+
+/* ---------------------------- 知识地图 ---------------------------- */
+function viewMap(){
+  var units = [], seen = {};
+  POINTS.forEach(function(p){
+    if(!seen[p.unit]){ seen[p.unit] = []; units.push(p.unit); }
+    seen[p.unit].push(p);
+  });
+  var h = '<div class="wrap">';
+  units.forEach(function(u){
+    h += '<div class="unit-title">' + esc(u) + '</div>';
+    seen[u].forEach(function(p){
+      var d = DB.pt[p.id] || {};
+      var dn = ptDone(p.id);
+      h += '<button class="pcard" data-act="open" data-id="' + p.id + '" style="width:100%;text-align:left">';
+      h += '<div class="pcard-h"><h3>' + esc(p.title) + '</h3></div>';
+      h += '<div class="line">' + esc(p.oneLine) + '</div>';
+      h += '<div class="foot"><div class="dots">';
+      for(var i=0;i<4;i++) h += '<i class="' + (d[STAGES[i].key]?'done':'') + '"></i>';
+      h += '</div><span class="tag">' + (dn>=4 ? '已完成' : dn>0 ? dn + '/4' : '未开始') + '</span></div>';
+      h += '</button>';
+    });
+  });
+  h += '<div class="tagline">点开任何一个，先看它回答的三个问题</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------------------------- 知识点详情（关键三问） ---------------------------- */
+function viewDetail(p){
+  var d = DB.pt[p.id] || {};
+  var h = '<div class="wrap">';
+  h += '<div class="card">';
+  h += '<h2>' + esc(p.oneLine) + '</h2>';
+  h += '</div>';
+
+  h += '<div class="card"><div class="q3">';
+  h += '<div class="row"><span class="lb b1">解决什么</span><span class="tx">' + esc(p.oneLine) + '</span></div>';
+  h += '<div class="row"><span class="lb b2">什么信号想到它</span><span class="tx">' + esc(p.trigger) + '</span></div>';
+  h += '<div class="row"><span class="lb b3">最容易混</span><span class="tx">' + esc(p.confuse) + '</span></div>';
+  h += '</div></div>';
+
+  h += '<div class="unit-title">四个训练动作</div>';
+  STAGES.forEach(function(s, i){
+    var done = !!d[s.key];
+    h += '<button class="pcard" data-act="stage" data-id="' + p.id + '" data-stage="' + i + '" style="width:100%;text-align:left">';
+    h += '<div class="pcard-h"><h3>' + (i+1) + '. ' + s.name + (done?' · 已通过':'') + '</h3><span class="tag">' + s.dim + '</span></div>';
+    h += '<div class="line">' + s.intro + '</div>';
+    h += '</button>';
+  });
+
+  h += '<div class="tagline">建议顺序：从上往下，一关一关过</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------------------------- 思维画像 ---------------------------- */
+function radar(){
+  return STAGES.map(function(s){
+    var tot = 0, first = 0;
+    POINTS.forEach(function(p){
+      var d = DB.pt[p.id];
+      if(!d || !d.tries || !d.tries[s.key]) return;
+      tot++;
+      if(!d.firstBad || !d.firstBad[s.key]) first++;
+    });
+    return { name:s.name, dim:s.dim, tot:tot, first:first, pct: tot ? Math.round(first/tot*100) : null };
+  });
+}
+function totalAttempts(){
+  var n = 0;
+  POINTS.forEach(function(p){
+    var d = DB.pt[p.id]; if(!d || !d.tries) return;
+    STAGES.forEach(function(s){ n += d.tries[s.key] || 0; });
+  });
+  return n;
+}
+
+function viewProfile(){
+  var r = radar();
+  var h = '<div class="wrap">';
+
+  var known = r.filter(function(x){ return x.pct !== null; });
+  var sum = known.length ? Math.round(known.reduce(function(n,x){return n+x.pct;},0)/known.length) : 0;
+  h += '<div class="hero">';
+  h += '<div class="k">思维画像</div>';
+  if(!known.length){
+    h += '<h2>还没有数据</h2><div class="why">做完第一个知识点的四关，这里就会出现四条线。</div>';
+    h += '<button class="btn" data-act="start" data-id="' + POINTS[0].id + '" data-stage="0">从第一个知识点开始</button>';
+    h += '</div><div class="card"><h2>这里为什么不显示分数</h2><p class="hint">分数只说明这次做对没做对，四件事才说明问题出在哪：<b>看懂</b>（能不能把文字翻成图或式）、<b>判断</b>（知不知道该走哪条路）、<b>写步骤</b>（能不能把想法排序写出来）、<b>查漏洞</b>（能不能看出别人的错）。分数涨了但某一项一直是 0，下一次换道题就会掉回去。</p></div>';
+    h += '<div class="tagline">看四项，不看总分</div></div>';
+    return h;
+  }
+
+  var lowest = known.slice().sort(function(a,b){ return a.pct - b.pct; })[0];
+  if(lowest.pct >= 100){
+    h += '<h2>四项都没有明显短板</h2>';
+    h += '<div class="why" style="margin-top:8px">首答全对（共 ' + totalAttempts() + ' 次作答）。下一步不是加量，是换情境：把同样的动作放到没见过的题型里用一遍。</div>';
+  } else {
+    h += '<h2>' + judgement(lowest) + '</h2>';
+    h += '<div class="why" style="margin-top:8px">四项平均 ' + sum + '%（首答正确率）。共 ' + totalAttempts() + ' 次作答。</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><h2>四条线</h2><div class="radar" style="margin-top:12px">';
+  r.forEach(function(x){
+    var pct = x.pct === null ? 0 : x.pct;
+    var cls = x.pct === null ? '' : (pct < 50 ? 'low' : pct < 75 ? 'mid' : 'hi');
+    h += '<div class="rline"><div class="rhead"><b>' + x.name + ' · ' + x.dim + '</b>';
+    h += '<span>' + (x.pct === null ? '未测' : x.pct + '%（' + x.first + '/' + x.tot + '）') + '</span></div>';
+    h += '<div class="bar"><i class="' + cls + '" style="width:' + pct + '%"></i></div></div>';
+  });
+  h += '</div><p class="hint" style="margin-top:12px">首答正确率＝第一次就答对的次数 ÷ 该关总次数。重做对不算。</p></div>';
+
+  h += '<div class="card"><h2>接下来练什么</h2>';
+  var advList = lowest.pct >= 100 ? [
+    '把已过的四关换到没见过的题型里再用一遍（同一动作，新情境）。',
+    '做题时给自己录音讲一遍思路，讲不顺的地方就是还没通。',
+    '开始限时：同样的题，先求对，再求快。'
+  ] : advice(lowest);
+  advList.forEach(function(a, i){
+    h += '<div class="rows"><div class="r"><span class="l">' + (i+1) + '. ' + esc(a) + '</span></div></div>';
+  });
+  h += '</div>';
+
+  var top = topCause();
+  if(top){
+    h += '<div class="card"><h2>错因排行</h2><div class="rows" style="margin-top:6px">';
+    top.forEach(function(c){
+      h += '<div class="r"><span class="l">' + c.t + '</span><span class="ri">' + c.n + ' 次</span></div>';
+    });
+    h += '</div><p class="hint" style="margin-top:10px">' + causeComment(top[0].k) + '</p></div>';
+  }
+
+  h += '<div class="card"><h2>每个知识点的进度</h2><div class="rows" style="margin-top:6px">';
+  POINTS.forEach(function(p){
+    var d = DB.pt[p.id] || {};
+    var n = ptDone(p.id);
+    h += '<button class="r" data-act="open" data-id="' + p.id + '" style="width:100%;background:none;border-bottom:1px solid #EFF1F5;text-align:left">';
+    h += '<span class="l">' + esc(p.title) + '</span><span class="ri">' + (n>=4?'全部通过':n+'/4') + '</span></button>';
+  });
+  h += '</div></div>';
+  h += '<div class="tagline">看四项，不看总分</div></div>';
+  return h;
+}
+
+function judgement(low){
+  var map = {
+    '看懂':'卡在「看懂」：能把题算出来，但先想清楚题在说什么这一步是空的。',
+    '判断':'卡在「判断」：会做但不知道从哪下手，说明方法的选择是背下来的，不是判断出来的。',
+    '写步骤':'卡在「写步骤」：脑子里觉得懂了，落笔就散——这正是「一教就会一做就废」的那一处。',
+    '查漏洞':'卡在「查漏洞」：自己做完就算完，没人检查，所以同一个错会重复出现。'
+  };
+  return map[low.name] || '数据还不够，继续练。';
+}
+
+function advice(low){
+  var map = {
+    '看懂':[
+      '做题前先用一句话说清「已知什么、要求什么」，说不清就不许动笔。',
+      '碰到应用题，先画图或列表把文字关系摆出来，再立式。',
+      '每道题做完，用另一种方式重述一遍题意（图→文字，或文字→式子）。'
+    ],
+    '判断':[
+      '做题只回答一个问题：第一步做什么，并说清为什么不选另外两条路。',
+      '每学一个新方法，必须补一句「看到什么信号才用它」。',
+      '遇到不会的题，先写「我知道的和我要的差什么」，再想方法。'
+    ],
+    '写步骤':[
+      '每道题先写三行提纲：第一步、第二步、结论，再补细节。',
+      '用「挖空练习」：拿一份完整解答，遮住关键一步，自己补出来再对照。',
+      '讲给别人听一遍（讲给家长也行），讲不下去的地方就是没真想通的地方。'
+    ],
+    '查漏洞':[
+      '做完题固定查三处：条件用全了吗、有没有丢根、单位/范围对不对。',
+      '每周挑两道做过的题，故意找它的漏洞，找不出来才算真会。',
+      '把错题只贴标签不重做，一周后看标签，哪个标签最多就先治哪个。'
+    ]
+  };
+  return map[low.name] || ['先做题，再谈方法。'];
+}
+
+function topCause(){
+  var arr = CAUSES.map(function(c){ return { k:c.k, t:c.t, n:DB.cause[c.k]||0 }; })
+    .filter(function(c){ return c.n > 0; })
+    .sort(function(a,b){ return b.n - a.n; });
+  return arr.length ? arr.slice(0,4) : null;
+}
+
+function causeComment(k){
+  var m = {
+    read:'「没读懂题」是最值得先治的一项。它不需要多做题，只需要改一个习惯：动笔前把条件逐条抄出来。',
+    concept:'「概念记混」说明知识是背的。补救办法不是再看一遍书，而是给每个概念找一个反例。',
+    rep:'「想不出图/式」＝表征转换没建立。每天花两分钟做文字↔图↔式的互译，比刷十道题有用。',
+    strategy:'「方法选错」不是能力问题，是判断动作没做过。以后每题先说第一步，再动笔。',
+    calc:'「算错」听着小事，代价最大：思路全对却拿不到分。把计算单独当一项技能练，限时、一次过。',
+    check:'「没检查」是习惯问题。给每道题固定留 30 秒查三处：条件、范围、符号。',
+    step:'「步骤顺序错」说明思路是碎的。把解答按「因为—所以」重排一遍，就能看出断在哪。'
+  };
+  return m[k] || '';
+}
+
+/* ---------------------------- 错因本 ---------------------------- */
+function viewWrong(){
+  var h = '<div class="wrap">';
+  var logs = DB.log.filter(function(x){ return !x.ok; }).slice().reverse();
+
+  h += '<div class="card"><h2>错题不重做，只归类</h2>';
+  h += '<p class="hint">同一道题重做三遍，你还是会错在同一个地方——因为错因没被说出来。这里只记录：哪一关、错在哪一类。攒够 10 条，规律自己就浮出来了。</p></div>';
+
+  if(!logs.length){
+    h += '<div class="empty">还没有记错的记录。<br>没记错不代表没问题，可能是还没开始练。</div>';
+    h += '<div style="padding:0 0 20px"><button class="btn" data-act="start" data-id="' + POINTS[0].id + '" data-stage="0">开始第一个知识点</button></div>';
+    h += '</div>';
+    return h;
+  }
+
+  var cnt = {};
+  logs.forEach(function(l){ if(l.tag) cnt[l.tag] = (cnt[l.tag]||0)+1; });
+  h += '<div class="card"><h2>错因分布</h2><div class="rows" style="margin-top:6px">';
+  CAUSES.concat([{k:'step', t:'步骤顺序错'}]).forEach(function(c){
+    if(!cnt[c.k]) return;
+    h += '<div class="r"><span class="l">' + c.t + '</span><span class="ri">' + cnt[c.k] + '</span></div>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="unit-title">最近 ' + Math.min(logs.length, 20) + ' 条</div>';
+  logs.slice(0,20).forEach(function(l){
+    var p = getPoint(l.pt);
+    var st = STAGES.filter(function(s){ return s.key === l.stage; })[0];
+    var tagName = (CAUSES.filter(function(c){return c.k===l.tag;})[0] || {t:'步骤顺序错'}).t;
+    h += '<div class="pcard" style="padding:13px">';
+    h += '<div class="pcard-h"><h3 style="font-size:13.5px;color:#6C7688;font-weight:600">' + esc(p ? p.title : l.pt) + ' · ' + (st?st.name:l.stage) + '</h3>';
+    h += '<span class="tag">' + tagName + '</span></div>';
+    if(l.q) h += '<div class="line" style="font-size:13px;color:#3D4657;margin-top:7px">' + l.q + '</div>';
+    h += '</div>';
+  });
+  h += '<div class="tagline">错因比错题值钱</div></div>';
+  return h;
+}
+
+/* ---------------------------- 训练 ---------------------------- */
+function viewTrain(p){
+  var s = STAGES[S.stage];
+  var list = p.items[s.key] || [];
+  if(!list.length) return '<div class="wrap"><div class="empty">这一关还没配题</div></div>';
+  var it = list[0];
+
+  var h = '<div class="wrap">';
+  h += '<div class="stage-bar">';
+  for(var i=0;i<4;i++){
+    var dn = (DB.pt[p.id]||{})[STAGES[i].key];
+    h += '<div class="' + (i===S.stage?'on':(dn?'ok':'')) + '">' + STAGES[i].name + '</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="qbox">';
+  h += '<div class="idx">' + s.dim + ' · 第 ' + (S.stage+1) + '/4 关</div>';
+  h += '<div class="q">' + it.q + '</div>';
+
+  if(s.key === 'order'){
+    h += '<div class="steps" id="pool">';
+    var pool = S.orderState ? S.orderState.pool : null;
+    if(!pool){ pool = shuffle(it.steps); S.orderState = { pool:pool, picked:[], bad:0, badIdx:-1, done:false }; }
+    pool.forEach(function(st, i){
+      var pickedAt = S.orderState.picked.indexOf(i);
+      var cls = '';
+      if(pickedAt > -1) cls = 'picked';
+      if(S.orderState.badIdx === i) cls = 'bad';
+      if(S.orderState.done && pickedAt > -1) cls = 'picked done';
+      h += '<button class="step ' + cls + '" data-act="pick-step" data-i="' + i + '">';
+      h += '<span class="k">' + (pickedAt > -1 ? (pickedAt+1) : '·') + '</span>';
+      h += '<span>' + esc(st.t) + '</span></button>';
+    });
+    h += '</div>';
+  } else {
+    if(it.steps){
+      h += '<div class="solution">';
+      it.steps.forEach(function(x, i){
+        h += '<div class="li"><span class="n">' + (i+1) + '</span><span>' + esc(x) + '</span></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div id="opts">';
+    it.opts.forEach(function(o, i){
+      var cls = '';
+      if(S.answered){
+        if(i === it.a) cls = 'right';
+        else if(i === S.picked) cls = 'wrong';
+        else cls = 'dim';
+      }
+      h += '<button class="opt ' + cls + '" data-act="pick" data-i="' + i + '">';
+      h += '<span class="k">' + String.fromCharCode(65+i) + '</span>';
+      h += '<span>' + esc(o.t) + '</span></button>';
+    });
+    h += '</div>';
+  }
+
+  h += '</div>';
+
+  if(s.key === 'order'){
+    var os = S.orderState || { picked:[], done:false, badIdx:-1 };
+    var okOrigO = it.steps.filter(function(x){ return x.ok; });
+    if(os.badIdx > -1 && os.badIdx !== undefined){
+      h += '<div class="fb bad"><div class="t">这一步不是下一步</div>';
+      if(os.bad >= 2 && os.picked.length < okOrigO.length){
+        h += '<p>下一步应该是：<b>' + esc(okOrigO[os.picked.length].t) + '</b></p>';
+      } else {
+        h += '<p>先别急着换一步——回到题目，说一遍「现在已知什么、还缺什么」，再点。</p>';
+      }
+      h += '<div class="why">点在错的步骤上，说明中间那一步没想清楚；这比算错更值得停下来。</div></div>';
+    }
+    if(os.done){
+      h += '<div class="fb good"><div class="t">顺序正确</div>';
+      h += '<p>完整的解题链：</p><div class="why">';
+      okOrigO.forEach(function(x, i){ h += (i+1) + '. ' + esc(x.t) + '<br>'; });
+      h += '</div></div>';
+      var d0 = DB.pt[p.id];
+      if(!os.again && !d0[s.key]){
+        h += '<div class="card tight"><h2>这一关靠什么过</h2><div class="hint">' + esc(it.why || '能按顺序复述出每一步，说明思路是清楚的；写不出步骤，往往是因为中间那一步没想明白。') + '</div></div>';
+      }
+    }
+  } else if(S.answered){
+    var ok = S.picked === it.a;
+    h += '<div class="fb ' + (ok?'good':'bad') + '">';
+    h += '<div class="t">' + (ok ? '对' : '不对') + '</div>';
+    if(!ok) h += '<p>正确答案：' + esc(it.opts[it.a].t) + '</p>';
+    h += '<div class="why"><b>为什么：</b>' + whyText(it.opts[it.a].why) + '</div>';
+    if(!ok && it.opts[S.picked]){
+      h += '<div class="why" style="margin-top:6px;color:#8C3A33"><b>你选的那条为什么不行：</b>' + whyText(it.opts[S.picked].why) + '</div>';
+    }
+    h += '</div>';
+  }
+
+  var isOrder = s.key === 'order';
+  var ordDone = isOrder && S.orderState && S.orderState.done;
+  var isWrong = !isOrder && S.answered && S.picked !== it.a;
+
+  if(isWrong && !S.causePicked){
+    h += '<div class="card tight"><h2>这一下，错在哪一类？</h2><div class="hint">诚实贴标签，画像才有用。贴完才能继续。</div><div class="causes">';
+    CAUSES.forEach(function(c){
+      h += '<button class="cause" data-act="cause" data-k="' + c.k + '">' + c.t + '</button>';
+    });
+    h += '</div></div>';
+  }
+
+  h += '<div class="tagline">一天一关就够，别贪</div>';
+  h += '</div>';
+
+  setTimeout(function(){ bindFoot(); }, 0);
+  return h;
+}
+
+function bindFoot(){
+  var old = el('footBar'); if(old) old.remove();
+  var bar = document.createElement('div');
+  bar.className = 'actions'; bar.id = 'footBar';
+
+  var p = getPoint(S.pointId);
+  var s = STAGES[S.stage];
+  var it = (p.items[s.key]||[])[0];
+  var isOrder = s.key === 'order';
+  var ordDone = isOrder && S.orderState && S.orderState.done;
+  var isWrong = !isOrder && S.answered && S.picked !== it.a;
+  var isRight = !isOrder && S.answered && S.picked === it.a;
+
+  var mainLabel = '', mainAct = '';
+  if(isOrder){
+    if(ordDone){ mainLabel = S.stage < 3 ? '进入下一关 →' : '这个知识点完成了'; mainAct = 'next'; }
+    else { mainLabel = '按顺序点上面的步骤'; mainAct = ''; }
+  } else {
+    if(!S.answered){ mainLabel = '选择你的答案'; mainAct = ''; }
+    else if(isWrong && !S.causePicked){ mainLabel = '先贴个错因'; mainAct = ''; }
+    else { mainLabel = S.stage < 3 ? '进入下一关 →' : '回知识点'; mainAct = 'next'; }
+  }
+
+  var html = '';
+  if(!mainAct){
+    html += '<div class="footHint">' + mainLabel + '</div>';
+  } else {
+    if((isRight && !isOrder) || (isWrong && S.causePicked)){
+      html += '<button class="btn ghost" data-act="retry" style="margin-bottom:8px">再想一遍这道题</button>';
+    }
+    html += '<button class="btn" data-act="' + mainAct + '">' + mainLabel + '</button>';
+  }
+  bar.innerHTML = '<div class="in">' + html + '</div>';
+  document.body.appendChild(bar);
+}
+
+function bindTrain(p){
+  var s = STAGES[S.stage];
+  var it = (p.items[s.key]||[])[0];
+  if(!it) return;
+
+  document.querySelectorAll('[data-act="pick"]').forEach(function(b){
+    b.onclick = function(){
+      if(S.answered) return;
+      S.picked = parseInt(b.dataset.i, 10);
+      S.answered = true;
+      var d = ensurePt(p.id);
+      d.tries[s.key] = (d.tries[s.key]||0) + 1;
+      if(S.picked === it.a){ d[s.key] = 1; }
+      else { d.firstBad[s.key] = true; d.wrongs.push({ pt:p.id, stage:s.key, q:it.q, pick:S.picked, ans:it.a }); }
+      save();
+      render();
+    };
+  });
+
+  document.querySelectorAll('[data-act="pick-step"]').forEach(function(b){
+    b.onclick = function(){
+      if(!S.orderState || S.orderState.done) return;
+      var i = parseInt(b.dataset.i, 10);
+      if(S.orderState.picked.indexOf(i) > -1) return;
+      var st = S.orderState.pool[i];
+      var expect = null;
+      var okList = S.orderState.pool.filter(function(x){ return x.ok; });
+      // 期望顺序：按 pool 里 ok 项的相对顺序（原始顺序被 shuffle 打乱，所以用原始数组重建）
+      var orig = it.steps;
+      var nextIdx = S.orderState.picked.length;
+      var want = null;
+      // 找原始顺序里第 nextIdx 个 ok 步骤在 pool 中的下标
+      var okOrig = orig.filter(function(x){ return x.ok; });
+      if(nextIdx < okOrig.length){
+        var wantText = okOrig[nextIdx].t;
+        for(var k=0;k<S.orderState.pool.length;k++){
+          if(S.orderState.pool[k].t === wantText){ want = k; break; }
+        }
+      }
+      if(!st.ok || i !== want){
+        S.orderState.badIdx = i;
+        S.orderState.bad++;
+        render();
+        setTimeout(function(){ var t=document.querySelector('.fb'); if(t) t.scrollIntoView({block:'center',behavior:'smooth'}); }, 60);
+        return;
+      }
+      S.orderState.picked.push(i);
+      S.orderState.badIdx = -1;
+      if(S.orderState.picked.length >= orig.filter(function(x){return x.ok;}).length){
+        S.orderState.done = true;
+        var d2 = ensurePt(p.id);
+        d2[s.key] = 1;
+        d2.tries[s.key] = (d2.tries[s.key]||0) + 1;
+        if(S.orderState.bad > 0){ d2.firstBad[s.key] = true; }
+        DB.log.push({ pt:p.id, stage:s.key, ok: S.orderState.bad===0, at:Date.now(), tag: S.orderState.bad>0 ? 'step' : '' });
+        save();
+      }
+      render();
+    };
+  });
+
+  document.querySelectorAll('[data-act="cause"]').forEach(function(b){
+    b.onclick = function(){
+      S.causePicked = b.dataset.k;
+      DB.cause[b.dataset.k] = (DB.cause[b.dataset.k]||0) + 1;
+      DB.log.push({ pt:p.id, stage:s.key, ok:false, at:Date.now(), tag:b.dataset.k, q:it.q });
+      save();
+      render();
+    };
+  });
+}
+</script>
+<script>
+/* ============================================================================
+ * 事件绑定 · 路由
+ * ========================================================================== */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-act],[data-go]');
+  if(!t) return;
+  if(t.dataset.go){ go(t.dataset.go); return; }
+  var a = t.dataset.act;
+  if(a === 'start'){ startPoint(t.dataset.id, parseInt(t.dataset.stage,10)); }
+  else if(a === 'open'){ S.pointId = t.dataset.id; go('detail'); }
+  else if(a === 'stage'){ startPoint(t.dataset.id, parseInt(t.dataset.stage,10)); }
+  else if(a === 'next'){
+    var p = getPoint(S.pointId);
+    if(S.stage < 3){ startPoint(S.pointId, S.stage+1); }
+    else { go('detail', S.pointId); }
+  }
+  else if(a === 'retry'){
+    var pp = getPoint(S.pointId);
+    S.answered = false; S.picked = null; S.orderState = null; S.causePicked = null;
+    render(); window.scrollTo(0,0);
+  }
+});
+
+document.getElementById('backBtn').onclick = function(){ go('home'); };
+document.getElementById('homeBtn').onclick = function(){ go('home'); };
+
+render();
+</script>
+</body>
+</html>
