@@ -1,0 +1,14 @@
+{
+  "name": "想一步 · 初三数学",
+  "short_name": "想一步",
+  "description": "初三数学思维动作训练：看懂、判断、写步骤、查漏洞",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F7FA",
+  "theme_color": "#2F5BE6",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
